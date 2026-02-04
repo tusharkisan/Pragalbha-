@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('her.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* MOBILE ONLY */
+@media (min-width:768px){
+  body::before{
+    content:"Open this on your phone 📱";
+    color:white;
+    font-size:24px;
+  }
+  .card{display:none;}
+}
+
+.card{
+  background:rgba(255,255,255,0.94);
+  padding:30px 25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:360px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.35);
+}
+
+h1{
+  color:#e63946;
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+#typing{
+  font-size:18px;
+  color:#333;
+  min-height:48px;
+  margin-bottom:25px;
+}
+
+.buttons{
+  position:relative;
+  height:60px;
+}
+
+button{
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:17px;
+  border:none;
+  cursor:pointer;
+}
+
+#yes{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+}
+
+#no{
+  background:#adb5bd;
+  color:#222;
+  position:absolute;
+  right:0;
+}
+
+.confetti, .firework{
+  position:fixed;
+  pointer-events:none;
+}
+
+.confetti{
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.firework{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:red;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:scale(20);
+    opacity:0;
+  }
+}
+
+.paragraph{
+  font-size:16px;
+  color:#333;
+  margin-top:20px;
+  line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Pragalbha 💖</h1>
+  <div id="typing"></div>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙃</button>
+  </div>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+/* TYPING ANIMATION */
+const text = "Will you be my Valentine?";
+let i = 0;
+const typing = document.getElementById("typing");
+
+function typeText(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText,80);
+  }
+}
+typeText();
+
+/* NO BUTTON JUMP */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("touchstart", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* YES CLICK */
+const yesBtn = document.getElementById("yes");
+const song = document.getElementById("song");
+
+yesBtn.addEventListener("click", () => {
+  song.play();
+  startConfetti();
+  startFireworks();
+  document.querySelector(".card").innerHTML = `
+    <h1>YAYYY 💘🥹</h1>
+    <div class="paragraph">
+      Pragalbha, from the moment you came into my life, everything started feeling warmer, brighter, and more meaningful.
+      Your smile calms me, your presence feels like home, and loving you is the easiest thing I’ve ever done.
+      This isn’t just about Valentine’s Day — it’s about choosing you, today and always ❤️
+    </div>
+  `;
+});
+
+/* HEART CONFETTI */
+function startConfetti(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "confetti";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*window.innerWidth+"px";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },200);
+}
+
+/* FIREWORKS */
+function startFireworks(){
+  setInterval(()=>{
+    const firework = document.createElement("div");
+    firework.className = "firework";
+    firework.style.left = Math.random()*window.innerWidth+"px";
+    firework.style.top = Math.random()*window.innerHeight+"px";
+    firework.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(firework);
+    setTimeout(()=>firework.remove(),1000);
+  },400);
+}
+</script>
+
+</body>
+</html>
